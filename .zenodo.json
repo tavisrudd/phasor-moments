@@ -1,0 +1,24 @@
+{
+  "title": "Fast Exact Moments and Gradients for Random Phasors",
+  "description": "Two independent batches of categorical draws can agree on every count even when their orders differ. For positive integer lengths bᵢ of sum B and draw probabilities bᵢ/B, the agreement probability is a moment of a random sum of planar vectors. We prove that the first M such probabilities and all n conditional mean counts at size M can be computed in soft-O((n+M)M log(2B)) bit operations for n categories. More generally, we compute the gradient of one rational linear combination of the moments. A formal logarithm separates the lengths from the order and reduces differentiation to one convolution and one polynomial evaluation at all squared lengths. In the other direction, the first n probabilities and the scale B determine the monic polynomial of the squared lengths. We give an exact algorithm that works even when the prime used for series arithmetic divides a logarithmic multiplier.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "random phasors",
+    "categorical counts",
+    "power series",
+    "exact computation",
+    "polynomial evaluation",
+    "moment inversion"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

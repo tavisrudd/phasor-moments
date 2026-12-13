@@ -1,0 +1,381 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdflang={en},pdftitle={When Do Two Batches Agree?},
+ pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Fast Exact Moments and Gradients for Random Phasors}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/phasor-moments}{\mono{github.com/tavisrudd/phasor-moments}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\wordsquare}{
+ \foreach \i/\n in {0/1,1/2,3/2,5/1,6/2,8/1}{
+  \fill[blue!11] (\i,-\i) rectangle ++(\n,-\n);}
+ \foreach \j in {0,...,9}{\draw[secondary!32] (0,-\j)--(9,-\j) (\j,0)--(\j,-9);}
+ \foreach \i/\n in {0/1,1/2,3/2,5/1,6/2,8/1}{
+  \draw[blue,thick] (\i,-\i) rectangle ++(\n,-\n);}
+ \foreach \t [count=\j from 0] in {AA,AB,BA,AC,CA,BB,BC,CB,CC}{
+  \node[above] at (\j+.5,0) {\t};
+  \node[left] at (0,-\j-.5) {\t};
+  \fill[blue] (\j+.5,-\j-.5) circle(2pt);}
+ \foreach \i in {1,3,6}{
+  \foreach \a/\b in {.5/1.5,1.5/.5}{
+   \draw[red,line width=1.15pt] (\i+\a-.13,-\i-\b-.13)--++(.26,.26)
+    (\i+\a-.13,-\i-\b+.13)--++(.26,-.26);}}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / RANDOM PHASORS}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}When do two\\batches agree?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{32pt}
+{\sizeat{13}{16}Fast Exact Moments and Gradients\\for Random Phasors\par}
+\vspace{11pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+{\centering
+\begin{tikzpicture}[x=.91cm,y=.91cm]
+\wordsquare
+\draw[->,red,thick] (10,-5.6)--(7.8,-6.4);
+\node[above,red,align=center] at (10,-5.6) {same counts\\in reverse order};
+\end{tikzpicture}\par}
+\vspace{12pt}
+\captionline{\argumentlabel{exact example}\quad
+Each batch chooses twice from A, B and C. A dot means both batches chose
+the same letters in the same order. The six crosses are the surprise.
+They survive a phase average just as the dots do.}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in six plates}
+
+\plate{1}{COUNTS}{The order disappears when the angles turn}
+{Multiply two copies of a sum of arrows by two copies of its complex conjugate. Which terms survive the average?}
+\begin{panel}
+\sub{Cross out matching letters}{exact example}
+Give each letter its own angle. In the expansion of
+$|\sum b_i e^{\mathrm i\theta_i}|^4$, the row word adds two angles
+and the column word subtracts two.
+\begin{fig}
+\foreach \y/\a/\b/\e in {4.5/BC/CB/0,2.8/BC/AB/{\theta_C-\theta_A}}{
+ \node[anchor=west,blue] at (.3,\y) {\large\a};
+ \node[anchor=west,red] at (1.6,\y) {\large\b};
+ \draw[axis] (2.65,\y)--(3.42,\y);
+ \node at (9.9,\y) {\large$\e$};}
+\node at (5.9,4.5) {$\color{blue}\theta_B+\theta_C\color{red}-\theta_C-\theta_B$};
+\node at (5.9,2.8) {$\color{blue}\theta_B+\theta_C\color{red}-\theta_A-\theta_B$};
+\foreach \y in {2.8,4.5}\draw[axis] (8.1,\y)--(8.8,\y);
+\draw[blue!55] (2.25,1) circle(.75);
+\foreach \a in {0,45,...,315}\draw[axis,blue] (2.25,1)--++(\a:.74);
+\node[anchor=west] at (3.8,1.2) {One leftover angle turns the arrow};
+\node[anchor=west] at (3.8,.65) {through a full circle. Its mean is zero.};
+\end{fig}
+Each angle is independent and uniform. For any nonzero integer $r$,
+\[
+ \frac1{2\pi}\int_0^{2\pi} e^{\mathrm i r\theta}\,d\theta=0.
+\]
+If every letter cancels, the phase factor is exactly one.
+\end{panel}\hfill
+\begin{panel}
+\sub{Group words by their counts}{exact example}
+Place each word beside its reverse. Now matching counts occupy
+squares along the diagonal. Count the marked cells.
+\par\vspace{9pt}{\centering
+\begin{tikzpicture}[x=.61cm,y=.61cm]
+\wordsquare
+\node[anchor=west,blue] at (10,-2) {$9$ dots};
+\node[anchor=west,red] at (10,-3) {$6$ crosses};
+\draw[secondary] (10,-3.66)--(13.5,-3.66);
+\node[anchor=west] at (10,-4.35) {$15$ pairs};
+\end{tikzpicture}\par}\vspace{8pt}
+There are three singletons and three squares of side two.
+So $3\cdot1^2+3\cdot2^2=15$ of the $81$ pairs survive.
+They need not have equal probability.
+\end{panel}
+\takeaway{A class of $r$ words contributes $r^2$ pairs, since either batch can use any of the $r$ orders.}
+
+\plate{2}{WEIGHTS}{Should the largest collection get both slots?}
+{Give A, B and C scores 1, 2 and 3. All draws are independent with probabilities $1/6$, $2/6$ and $3/6$. Keep pairs with matching counts.}
+\begin{panel}
+\sub{Square the mass of each class}{exact example}
+A single BC order has weight $2\cdot3=6$ in units of $1/36$.
+Add CB before squaring. The result is $12^2=144$.
+\begin{fig}
+\foreach \i/\t/\n/\m in {0/AA/1/1,1/AB/4/16,2/AC/6/36,3/BB/4/16,4/BC/12/144,5/CC/9/81}{
+ \pgfmathsetmacro{\u}{.92+1.99*\i}
+ \node at (\u,5.05) {\t};
+ \draw[blue,very thick] (\u-.068*\n,4.33)--++(.136*\n,0);
+ \node at (\u,3.82) {$\n$};
+ \draw[axis] (\u,3.45)--(\u,2.96);
+ \filldraw[fill=blue!11,draw=blue] (\u-.068*\n,1.75-.068*\n) rectangle ++(.136*\n,.136*\n);
+ \node at (\u,.43) {$\m$};}
+\end{fig}
+\captionline{Lengths above give the class weights. Areas below give their
+squares, all drawn to one scale.}
+\vspace{8pt}
+The six areas sum to $A_2=294$ in units of $1/36^2$.
+In general $A_M$ is the total weight of all pairs whose two
+count vectors $K,K'$ agree.
+Given agreement, BC is the most likely class, with probability $144/294$.
+
+\vspace{6pt}
+For positive integer scores let $B=\sum b_i$. Each pair draws $2M$
+letters, so the agreement probability is
+\[
+ m_M=\frac{A_M}{B^{2M}}
+     =\mathbb E\left|\sum_i (b_i/B)e^{\mathrm i\theta_i}\right|^{2M}.
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Mark every occurrence of C}{exact example}
+AC and BC each have one C. CC offers two ways to mark a C.
+Give each mark the full weight of its class.
+\begin{fig}
+\foreach \y/\a/\m in {4.7/AC/36,3.7/BC/144,2.7/CC/81,1.7/CC/81}{
+ \node at (.7,\y) {\a};
+ \draw[blue,fill=blue!12] (1.65,\y-.26) rectangle ++(.057*\m,.52);
+ \node[right] at (1.8+.057*\m,\y) {$\m$};}
+\draw[red,thick] (1.34,3.04)--(1.16,3.04)--(1.16,1.37)--(1.34,1.37);
+\node at (6.1,.55) {$36+144+81+81=342$};
+\end{fig}
+So C expects $342/294=57/49$ slots. Its share is $57/98$.
+For $M$ slots a term with $k_i$ copies of letter $i$ contains
+$b_i^{2k_i}$. Differentiating marks its copies in both batches.
+\[
+ \mathbb E(K_i\mid K=K')=\frac{b_i\,\partial_{b_i} A_M}{2A_M}.
+\]
+\end{panel}
+\takeaway{One derivative per collection counts all its marks. Can we get them without drawing all the squares?}
+
+\plate{3}{LOGARITHMS}{One list down each column}
+{At order $j$, divide the total matching weight $A_j$ by $(j!)^2$. This removes the numerator of each squared multinomial.}
+\begin{panel}
+\sub{Separate the three letters}{local argument}
+What remains for letter $i$ with $k$ occurrences is
+$x_i^k/(k!)^2$, where $x_i=b_i^2$. Multiplying the three series
+collects every choice of counts with the right total.
+\begin{fig}
+\foreach \y/\n/\t in {4.65/1/A,3.5/4/B,2.35/9/C}{
+ \node[anchor=west] at (.2,\y) {\t};
+ \node[blue] at (2.25,\y) {$U(\n z)$};
+ \draw[axis] (3.55,\y)--(4.6,\y) node[midway,above] {$\log$};
+ \node at (6,\y) {$\n z$};
+ \node at (8.9,\y) {$-\n^2 z^2/4$};
+ \node at (11,\y) {$\cdots$};}
+\draw[secondary] (4.9,1.64)--(11.5,1.64);
+\node[anchor=west] at (.2,.92) {log of product};
+\node[blue] at (6,.92) {$14z$};
+\node[blue] at (8.9,.92) {$-98z^2/4$};
+\node at (11,.92) {$\cdots$};
+\end{fig}
+Here $U(z)=1+z+z^2/4+\cdots$, so $\log U(z)=z-z^2/4+\cdots$.
+Each column uses the same coefficient $c_k=[z^k]\log U$,
+multiplied by $S_k=\sum_i x_i^k$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Put the mixed terms back}{exact example}
+Call the product $F$. In $\exp(\log F)$, degree two can come from
+one term of degree two or two terms of degree one.
+\begin{fig}
+\node[blue] at (3,4.85) {$-98z^2/4$};
+\node[blue] at (8.8,4.85) {$(14z)^2/2$};
+\draw[axis] (3,4.42)--(3,3.65);
+\draw[axis] (8.8,4.42)--(8.8,3.65);
+\node at (3,3.24) {$-98$};
+\node at (8.8,3.24) {$392$};
+\node[secondary] at (5.9,4.04) {multiply by $(2!)^2$};
+\draw[->,red,thick] (3.45,3.05)--(5.36,2.12);
+\draw[->,blue,thick] (8.32,3.05)--(6.47,2.12);
+\node at (5.9,1.82) {\large$A_2=294$};
+\node at (5.9,.63) {$A_2=2S_1^2-S_2$};
+\end{fig}
+For all orders, form $Q(z)=\prod_i(1-x_i z)$ by pairing factors.
+A single series division supplies all the column sums, since
+\[
+ -zQ'/Q=\sum_i\frac{x_i z}{1-x_i z}=\sum_{k\ge1}S_k z^k.
+\]
+\end{panel}
+\takeaway{The logarithm turns a product over collections into one multiplication per degree, $[z^k]\log F=c_k S_k$.}
+
+\plate{4}{DERIVATIVES}{Which coefficients feel a change at degree two?}
+{Add a small term $\varepsilon z^2$ to $\log F$. Up to first order this adds $\varepsilon z^2F$ to $F$. Look two places to the right.}
+\begin{panel}
+\sub{Shift the same row}{local argument}
+Take a loss $\sum_{j=0}^3 a_j f_j$ with $f_j=[z^j]F$ and $f_0=1$.
+A change at degree $k$ in $\log F$ shifts the row by $k$ places.
+\begin{fig}
+\foreach \i in {0,...,3}{
+ \node at (3.5+2.15*\i,5) {$a_{\i}$};
+ \draw[secondary!35] (3.5+2.15*\i,4.55)--++(0,-3.8);}
+\fill[blue!9] (6.82,1.72) rectangle (10.95,2.62);
+\foreach \k in {0,...,3}{
+ \node[left] at (2.2,4.15-\k) {$k=\k$};
+ \foreach \j in {\k,...,3}{
+ \pgfmathtruncatemacro{\b}{\j-\k}
+ \node[blue,fill=white,inner sep=1.8pt] at (3.5+2.15*\j,4.15-\k) {$f_{\b}$};}}
+\draw[red,thick,->] (5.86,2.16)--(6.69,2.16);
+\node at (6.4,.27) {$d_2=a_2f_0+a_3f_1$};
+\end{fig}
+Read each shifted row against the top row. Reversing the top row
+lets one multiplication do all these dot products at once.
+\[
+ d_k=\sum_{j=k}^3 a_j f_{j-k}
+     =[z^{3-k}]\,F(z)\sum_{j=0}^3 a_jz^{3-j}.
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{One line for three collections}{exact example}
+For $A_2=4f_2$ set $a_2=4$ and all other entries to zero.
+Then $d_1=4f_1=56$ and $d_2=4$. From plate 3, changing $x_i$
+by one infinitesimal unit changes the first two log coefficients
+at rates $1$ and $-x_i/2$.
+\begin{fig}
+\draw[axis] (1.22,.92)--(11.45,.92) node[right] {$x$};
+\draw[axis] (1.22,.92)--(1.22,5.05);
+\draw[solidline] (1.22,4.52)--(10.72,1.52);
+\foreach \i/\a/\y in {1/A/54,4/B/48,9/C/38}{
+ \draw[secondary,dashed] (1.22+.95*\i,.92) node[below] {$\i$} -- (1.22+.95*\i,4.52-.3*\i);
+ \fill[blue] (1.22+.95*\i,4.52-.3*\i) circle(2.5pt) node[above right] {\a\quad$\y$};}
+\node at (8.3,4.48) {$R(x)=56-2x$};
+\node[left] at (1.22,.92) {$32$};
+\node[left] at (1.22,4.52) {$56$};
+\end{fig}
+Multiply each height by $x_i$ to count the marks.
+The totals are $54,192,342$. Dividing by $294$ gives the three
+means. Their sum is two. In general differentiate each
+$c_k\sum_i x_i^k$ to get
+\[
+ R(x)=\sum_{k=1}^M k c_k d_k x^{k-1}.
+\]
+\end{panel}
+\takeaway{For any budget the same polynomial works at every $x_i$. Differentiate the raw weight before normalizing.}
+
+\plate{5}{PRECISION}{The value fits and the derivative wraps around}
+{Use $n$ positive integer scores of sum $B$. For one collection with $b=2$, the two-slot weight is $b^4=16$ and its raw derivative is $4b^3=32$.}
+\begin{panel}
+\sub{Watch the second turn}{exact example}
+Read the integers modulo $27$. The first strip contains $0$ through
+$26$. The second starts again with residue zero.
+\begin{fig}
+\foreach \y/\l/\r in {4.5/0/26,2.2/27/53}{
+ \draw[secondary] (.8,\y)--(11.2,\y);
+ \foreach \i in {0,...,26}\draw[secondary] (.8+.4*\i,\y-.1)--++(0,.2);
+ \node[below] at (.8,\y-.1) {$\l$};
+ \node[below] at (11.2,\y-.1) {$\r$};}
+\fill[blue] (7.2,4.5) circle(3pt) node[above=3pt] {value $16$};
+\fill[red] (2.8,2.2) circle(3pt) node[below=3pt] {derivative $32$};
+\draw[->,red,thick,dashed] (2.8,2.39)--(2.8,4.35);
+\node[above,red] at (2.8,4.56) {$5$};
+\node at (7,3.37) {$32-27=5$};
+\node at (6,.55) {$-P/2<g_i<P/2$};
+\end{fig}
+The raw derivative $g_i$ needs room on both sides of zero. If $|g_i|\le G$,
+take $P>2G$. The normalized one-collection loss is constant, so
+checking its zero derivative would miss this error. For $A_M$
+alone, counting marks even on discarded pairs gives the safe
+bound $G=2M(\sum b_i)^{2M-1}$.
+\end{panel}\hfill
+\begin{panel}
+\sub{How much must we write?}{local argument}
+Take lengths $(1,B-1)$ with $B$ prime and $B>2M$. At order $j$
+the numerator modulo $B$ is $\sum_k\binom jk^2=\binom{2j}{j}$.
+No factorial here contains $B$.
+\begin{fig}
+\foreach \j in {1,...,5}{
+ \node at (.9,5.6-.93*\j) {$j=\j$};
+ \foreach \i in {1,...,\j}{
+  \draw[blue,fill=blue!9] (.51+1.48*\i,5.27-.93*\j) rectangle ++(1.36,.65)
+   node[midway] {$B^2$};}
+ \node[right] at (2+1.48*\j,5.59-.93*\j) {$B^{\the\numexpr2*\j\relax}$};}
+\end{fig}
+Each row is one reduced denominator. Each block adds $2\log_2 B$
+to its logarithm. Together the denominators require at least
+$M(M+1)\log_2 B$ bits when written separately.
+\end{panel}
+\takeaway{Theorem 1.2 computes the first $M$ probabilities and all $n$ conditional means at size $M$ in $\widetilde O((n+M)M\log(2B))$ bit operations.\\
+With the modulus and scalar residues supplied, the algebra takes $\widetilde O(n+M)$ ring operations.}
+
+\plate{6}{INVERSION}{One prime hides the fourth column}
+{For $n$ positive integer lengths of sum $B$, can we invert the first $n$ exact moments given $B$? Try lengths $(1,1,1,3,10)$ with $B=16$.}
+\begin{panel}
+\sub{Why division works over the integers}{local argument}
+Write $q=zU'/U=\sum q_j z^j$. The identity $(z\,d/dz)^2U=zU$
+gives $q_1=1$ and $j q_j=-\sum_{k=1}^{j-1}q_k q_{j-k}$ for $j>1$.
+\begin{fig}
+\foreach \x/\t in {2/{q_1q_3},6/{q_2q_2},10/{q_3q_1}}{
+ \node at (\x,4.84) {$\t$};
+ \node[blue] at (\x,4.14) {\large$+$};
+ \draw[axis] (\x,3.8)--(6+.09*\x-.54,2.94);}
+\node at (6,2.5) {$4q_4=-\bigl(+\quad+\quad+\bigr)<0$};
+\draw[secondary!40] (.7,1.98)--(11.3,1.98);
+\foreach \i/\v in {1/1,2/-1,3/4,4/-33}{
+ \node at (1.7+2.28*\i,1.44) {$\i$};
+ \node[blue] at (1.7+2.28*\i,.61) {$\v$};}
+\node at (1.3,1.44) {$j$};
+\node at (1.3,.61) {$C_j$};
+\end{fig}
+At any order all products have the same sign by induction.
+So $C_j=(j!)^2 q_j/j$ never vanishes. Lemma 4.1 also shows
+it is an integer. Yet $C_4=-33$ vanishes modulo $11$, a permitted prime for $n=6$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Recover every copy of a length}{exact example}
+Compute $H_j=(j!)^2[z^j]\log F$ and $C_j$ to the precision in
+the proof of Theorem 1.3. Lift both signed integers before dividing.
+\begin{fig}
+\node at (6,4.99) {$H_j/C_j=S_j=1^j+1^j+1^j+9^j+100^j$};
+\draw[axis] (6,4.53)--(6,3.88);
+\node at (6,3.46) {$Q(z)=\exp(-\sum_{j=1}^5 S_j z^j/j)\pmod{z^6}$};
+\draw[axis] (6,3.06)--(6,2.39);
+\foreach \x/\n in {1.45/1,3.65/1,5.85/1,8.05/9,10.55/100}
+ \node[blue] at (\x,1.99) {$(1-\ifnum\n=1\else\n\fi z)$};
+\draw[red,thick] (.62,1.62)--(.62,1.35)--(6.75,1.35)--(6.75,1.62);
+\node[red] at (3.68,.88) {three identical factors};
+\end{fig}
+Reverse the coefficients. The five-path polynomial is
+\[
+ t^5 Q(1/t)=(t-1)^3(t-9)(t-100).
+\]
+We recover the squared lengths with their multiplicities.
+The original labels have disappeared.
+\end{panel}
+\takeaway{The same logarithm that combines the paths separates them again when the moments are exact.}
+\end{document}
