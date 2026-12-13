@@ -1,5 +1,7 @@
 # Fast Exact Moments and Gradients for Random Phasors
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156719-blue.svg)](https://doi.org/10.5281/zenodo.25156719) · Originally published 2026-12-13 ([10.5281/zenodo.25156720](https://doi.org/10.5281/zenodo.25156720))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [Visual guide (PDF)](visual_proof/agreement.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
