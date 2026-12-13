@@ -6,20 +6,21 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [Visual guide (PDF)](visual_proof/agreement.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
 
-Two independent batches of categorical draws can agree on every count
-even when their orders differ. For positive integer lengths $b_i$ of
-sum $B$ and draw probabilities $b_i/B$, the agreement probability is a
-moment of a random sum of planar vectors. We prove that the first $M$
-such probabilities and all $n$ conditional mean counts at size $M$
-can be computed in $\widetilde{O}((n+M)M\log(2B))$ bit operations for $n$
-categories. More generally, we compute the gradient of one rational
-linear combination of the moments. A formal logarithm separates the
-lengths from the order and reduces differentiation to one convolution
-and one polynomial evaluation at all squared lengths.
-In the other direction, the first $n$ probabilities and the scale $B$
-determine the monic polynomial of the squared lengths. We give an
-exact algorithm that works even when the prime used for series
-arithmetic divides a logarithmic multiplier.
+Let $n$ independent planar vectors have uniform directions and lengths
+$b_i/B$, where the $b_i$ are positive integers of sum $B$. We prove
+that the first $M$ moments of the squared length of their sum can be
+computed exactly in $\widetilde{O}((n+M)M\log(2B))$ bit operations.
+The moment of order $j$ is the probability that two independent
+batches of $j$ independent draws with probabilities $b_i/B$ agree
+in every category count. The same bound includes all $n$ conditional
+mean counts given agreement at size $M$.
+More generally, we compute the gradient of one rational linear
+combination of the moments. A formal logarithm separates the lengths
+from the order and reduces differentiation to one convolution and
+a multipoint evaluation at the squared lengths.
+Conversely, the first $n$ moments and $B$ determine the monic
+polynomial with roots $b_i^2$. Our recovery algorithm works even
+when the prime used for series arithmetic divides a logarithmic multiplier.
 
 ## Visual companion
 
