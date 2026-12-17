@@ -1,5 +1,5 @@
 {
-  "content_sha256": "54ebcfc8a929aaebb22af37ee203e4f4c90ad48c271d353374eb78f47c62244f",
+  "content_sha256": "903ef14bbb59b77e5d5f819bfa6fbb1f7382818039a0f468ec5e7d6349321eca",
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "3d8b9ad3af5da210a20c8c81bf2f0d9b1f598b8a948a4f8fd347ccdbf066561d",
+      "sha256": "cf72b77c7cfb464c71395b5783e4250685178bbfb020db16d032f75941f8829a",
       "source_blob": null
     },
     {
@@ -119,85 +119,85 @@
       "source_blob": "4478572fa98c7e8af74b7c34ab4b00982d988f68"
     },
     {
-      "bytes": 703022,
+      "bytes": 703098,
       "mode": "100644",
       "path": "visual_proof/agreement.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "0d30359d2db78d8db6eb624e32288297a1cc39457c847c2d1a503067e55a152c",
-      "source_blob": "f3486b04bdeceac42506af40718126faed300b02"
+      "sha256": "b3ea2fc4475a330ddef50208bdfad02ab3e936edb82f8abf1234a8045a7d78b1",
+      "source_blob": "5941e0e975869d3b7da2dd41895c46ee03287e6a"
     },
     {
-      "bytes": 16943,
+      "bytes": 17103,
       "mode": "100644",
       "path": "visual_proof/agreement.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "0a9c809468e2e21153c20fd079a060b83cdc86eff6e05e72bce7322e1ac18a46",
-      "source_blob": "50a823d8d638d46049b1490b3dfc41b14c516f9e"
+      "sha256": "04b95c261d77f22fd923a5a6780aa8d466df0eb2ffb2ff0fddb933fa016220e0",
+      "source_blob": "715683a380e79c69b1e5562eefe21835016d9d4e"
     },
     {
-      "bytes": 146033,
+      "bytes": 157792,
       "mode": "100644",
       "path": "visual_proof/pages/page-1.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "67ed67dee3bf1d56889bfec1112f818bd2b19214755be76ea9b856d60977851a",
-      "source_blob": "6452e0e229e3148691fed31fd8eed42bc698fe0b"
+      "sha256": "6d6462349061dab9ebedf075081ace90983ca2afb5199aacf8f62916650e4700",
+      "source_blob": "5a754cb98a3de3480ec5ea050131f407599a8594"
     },
     {
-      "bytes": 250080,
+      "bytes": 255299,
       "mode": "100644",
       "path": "visual_proof/pages/page-2.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "c99b11774e523568c40dee36aada0832ce352cd04835e24229a73ea2f0490aa8",
-      "source_blob": "00af4e0e4ba577bf7a5958be898bb67fc8373a58"
+      "sha256": "389980a807ddc7dfd44f8ab81d9983f71956fa4743ad699c27f86db889773828",
+      "source_blob": "f98096b7c3b9b31cbaf5c3d953c5da9480947f3a"
     },
     {
-      "bytes": 269422,
+      "bytes": 272667,
       "mode": "100644",
       "path": "visual_proof/pages/page-3.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "06af0d00f0bd6abfccd0878cb188947ac11776b72cac86ede2170005ad16148d",
-      "source_blob": "e7b5a81ba1f47f85f93d1c8db2c1788de14f0021"
+      "sha256": "e2c11dcbf6d63dcb9d61c2b46cc36c1d7e4e0fb079ccb177f30ff06997d70ade",
+      "source_blob": "e83334f7952cadda8f7c36ab12f8e53864ba24dc"
     },
     {
-      "bytes": 232640,
+      "bytes": 237341,
       "mode": "100644",
       "path": "visual_proof/pages/page-4.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "d55304012c667c0468da8bf67ec130953250d0ddd98293c5c808a8d6debd7dab",
-      "source_blob": "5bff4d34843eaceb9777cc9fd2c80aff07028fdd"
+      "sha256": "a24c7b7240f596c3418e6c59e5224b947a8dc763b6724be9e43afc498cf64e4f",
+      "source_blob": "039bbd29d177b5f9d10599ce7041a824d4c3ddfe"
     },
     {
-      "bytes": 246994,
+      "bytes": 247304,
       "mode": "100644",
       "path": "visual_proof/pages/page-5.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "cef4658628380d12d6908feeccb52c47b78f68dde55c725774c09d6196f25443",
-      "source_blob": "34db1d10278921d393abfc88d5a883d2ea5fb88b"
+      "sha256": "68bc4f764e6590bf26d9af5bc7fd467a9fe9f3bf742f58344500fc29f1123b9d",
+      "source_blob": "626aa2ce677e13070fa4c0c0fae887178aab2ec5"
     },
     {
-      "bytes": 272103,
+      "bytes": 274669,
       "mode": "100644",
       "path": "visual_proof/pages/page-6.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "e02fa01f687399dd50870479540f14c3e6d074f0fdef46167d4d8180452bbc44",
-      "source_blob": "a88114e5153f53199661deb9f986d2268de75ccd"
+      "sha256": "07a763e175fc4ae13ee3515a14e1f119bc79a059ada7af04b1326780c22dbfda",
+      "source_blob": "bdac267aecea6bf9a922c7568586e2ee04a621ec"
     },
     {
-      "bytes": 232598,
+      "bytes": 237086,
       "mode": "100644",
       "path": "visual_proof/pages/page-7.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "a270d7b0b685128a7929f358c10daa4b362d036690e9c1a2ae9333525b5c2a71",
-      "source_blob": "f587f85c1047e2a86216b31504d7033e5658787a"
+      "sha256": "46a96f4b49daf86cfc9b65855ba335aa407ff7ac7d2c067d67076287b46322ea",
+      "source_blob": "91caddfa81dfce2dfe85298c923d03375314fd21"
     }
   ],
   "github": "tavisrudd/phasor-moments",

@@ -5,7 +5,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdflang={en},pdftitle={When Do Two Batches Agree?},
+\hypersetup{pdflang={en},pdftitle={Exact moments and gradients of random phasors},
  pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Fast Exact Moments and Gradients for Random Phasors}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
@@ -63,7 +63,7 @@
 \mono{VISUAL PROOF / RANDOM PHASORS}\par
 \vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}When do two\\batches agree?\par}
+{\sizeat{36}{40}Exact moments and\\gradients of random\\phasors\par}
 \vspace{15pt}
 {\sizeat{15}{19}A visual guide to the proof\par}
 \vspace{32pt}
@@ -87,7 +87,7 @@ They survive a phase average just as the dots do.}
 \vfill\hr\vspace{10pt}
 \repo\hfill\mono{A visual guide in six plates}
 
-\plate{1}{COUNTS}{The order disappears when the angles turn}
+\plate{1}{COUNTS}{Phase averaging keeps exactly the pairs with matching counts}
 {Multiply two copies of a sum of arrows by two copies of its complex conjugate. Which terms survive the average?}
 \begin{panel}
 \sub{Cross out matching letters}{exact example}
@@ -132,7 +132,7 @@ They need not have equal probability.
 \end{panel}
 \takeaway{A class of $r$ words contributes $r^2$ pairs, since either batch can use any of the $r$ orders.}
 
-\plate{2}{WEIGHTS}{Should the largest collection get both slots?}
+\plate{2}{WEIGHTS}{In this example the BC class contributes more weight than CC}
 {Give A, B and C scores 1, 2 and 3. All draws are independent with probabilities $1/6$, $2/6$ and $3/6$. Keep pairs with matching counts.}
 \begin{panel}
 \sub{Square the mass of each class}{exact example}
@@ -185,7 +185,7 @@ $b_i^{2k_i}$. Differentiating marks its copies in both batches.
 \end{panel}
 \takeaway{One derivative per collection counts all its marks. Can we get them without drawing all the squares?}
 
-\plate{3}{LOGARITHMS}{One list down each column}
+\plate{3}{LOGARITHMS}{Each logarithmic coefficient needs just one power sum}
 {At order $j$, divide the total matching weight $A_j$ by $(j!)^2$. This removes the numerator of each squared multinomial.}
 \begin{panel}
 \sub{Separate the three letters}{local argument}
@@ -235,7 +235,7 @@ A single series division supplies all the column sums, since
 \end{panel}
 \takeaway{The logarithm turns a product over collections into one multiplication per degree, $[z^k]\log F=c_k S_k$.}
 
-\plate{4}{DERIVATIVES}{Which coefficients feel a change at degree two?}
+\plate{4}{DERIVATIVES}{One polynomial gives the derivatives for all collections}
 {Add a small term $\varepsilon z^2$ to $\log F$. Up to first order this adds $\varepsilon z^2F$ to $F$. Look two places to the right.}
 \begin{panel}
 \sub{Shift the same row}{local argument}
@@ -288,7 +288,7 @@ $c_k\sum_i x_i^k$ to get
 \end{panel}
 \takeaway{For any budget the same polynomial works at every $x_i$. Differentiate the raw weight before normalizing.}
 
-\plate{5}{PRECISION}{The value fits and the derivative wraps around}
+\plate{5}{PRECISION}{A modulus large enough for the weight can lose the derivative}
 {Use $n$ positive integer scores of sum $B$. For one collection with $b=2$, the two-slot weight is $b^4=16$ and its raw derivative is $4b^3=32$.}
 \begin{panel}
 \sub{Watch the second turn}{exact example}
@@ -333,7 +333,7 @@ $M(M+1)\log_2 B$ bits when written separately.
 \takeaway{Theorem 1.2 computes the first $M$ probabilities and all $n$ conditional means at size $M$ in $\widetilde O((n+M)M\log(2B))$ bit operations.\\
 With the modulus and scalar residues supplied, the algebra takes $\widetilde O(n+M)$ ring operations.}
 
-\plate{6}{INVERSION}{One prime hides the fourth column}
+\plate{6}{INVERSION}{Given the sum, $n$ exact moments recover the $n$ lengths up to order}
 {For $n$ positive integer lengths of sum $B$, can we invert the first $n$ exact moments given $B$? Try lengths $(1,1,1,3,10)$ with $B=16$.}
 \begin{panel}
 \sub{Why division works over the integers}{local argument}
