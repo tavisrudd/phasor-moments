@@ -1,0 +1,387 @@
+% paper-start
+\ReaderSymbol{paper-start}{n}
+  {Number of categories}{Positive integer}
+  {Each category corresponds to one independently oriented vector.}
+  {}{sec:agreement}
+\ReaderSymbol{paper-start}{B}
+  {Total weight}{Positive integer}
+  {The sum of all the weights. Dividing by this sum gives the vector lengths.}
+  {}{sec:agreement}
+\ReaderSymbol{paper-start}{M}
+  {Moment cutoff}{Positive integer}
+  {The largest order requested in the forward calculation.}
+  {}{sec:agreement}
+\ReaderSymbol{paper-start}{b_i}
+  {Category weight}{Positive integer}
+  {Category $i$ has draw probability and vector length $b_i/B$.}
+  {}{sec:agreement}
+\ReaderAlias{paper-start}{b_i}{b_1,b_n}
+\ReaderSymbol{paper-start}{j}
+  {Order}{Integer}
+  {An index for a moment or series coefficient. Moment order $j$ corresponds to $j$ draws per batch.}
+  {}{sec:agreement}
+\ReaderSymbol{paper-start}{\soft}
+  {Soft upper bound}{Asymptotic notation}
+  {Suppresses polylogarithmic factors in the size bound.}
+  {}{sec:agreement}
+% sec:agreement
+\ReaderUse{sec:agreement}{paper-start}{n}
+\ReaderUse{sec:agreement}{paper-start}{B}
+\ReaderUse{sec:agreement}{paper-start}{M}
+\ReaderUse{sec:agreement}{paper-start}{b_i}
+\ReaderSymbol{sec:agreement}{i}
+  {Category index}{Integer}
+  {Selects one of the $n$ vectors or categories.}
+  {}{sec:agreement}
+\ReaderUse{sec:agreement}{paper-start}{j}
+\ReaderUse{sec:agreement}{paper-start}{\soft}
+\ReaderSymbol{sec:agreement}{b}
+  {Weight vector}{Integer vector}
+  {The ordered list of positive category weights.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{H}
+  {Squared displacement}{Random variable}
+  {The squared length of the sum of the randomly oriented vectors with lengths $b_i/B$.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{\theta_i}
+  {Direction}{Random angle}
+  {Angle of vector $i$, uniform on $[0,2\pi)$ and independent across vectors.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{\E}
+  {Expectation}{Operator}
+  {The average under the indicated random experiment, conditional on agreement when specified.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{\Prob}
+  {Probability}{Measure}
+  {The probability of the specified event in the independent sampling experiment.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{m_j}
+  {Moment}{Real number}
+  {The expected value of $H^j$. It equals the probability of agreement of the two count vectors.}
+  {}{sec:agreement}
+\ReaderAlias{sec:agreement}{m_j}{m_1,m_n}
+\ReaderSymbol{sec:agreement}{A_j}
+  {Scaled moment}{Nonnegative integer}
+  {Multiplying the moment of order $j$ by $B^{2j}$ gives the integer agreement weight.}
+  {}{sec:agreement}
+\ReaderAlias{sec:agreement}{A_j}{A_0,A_2,A_M}
+\ReaderSymbol{sec:agreement}{A}
+  {First collection}{Category}
+  {In the two-draw example this collection has weight one.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{C}
+  {Third collection}{Category}
+  {In the two-draw example this collection has weight three.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{\pi}
+  {Half-turn}{Angle in radians}
+  {The uniform directions range over a full turn of $2\pi$ radians.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{\nabla L}
+  {Loss gradient}{Vector}
+  {The derivatives of the loss with respect to all weights, allowing the total weight to vary.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{K}
+  {First batch counts}{Random vector}
+  {The numbers of draws in the categories of the first batch.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{K'}
+  {Second batch counts}{Random vector}
+  {An independent count vector with the same law as the first.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{K_i}
+  {Category count}{Random variable}
+  {The number of draws from category $i$ in the first batch.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{k}
+  {First count vector}{Integer vector}
+  {A possible outcome of the first batch counts, summing to $j$.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{k'}
+  {Second count vector}{Integer vector}
+  {A possible outcome of the second batch counts.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{k_i}
+  {Count in the first word}{Nonnegative integer}
+  {The multiplicity of category $i$ in the first word.}
+  {}{sec:agreement}
+\ReaderAlias{sec:agreement}{k_i}{k_1,k_n}
+\ReaderSymbol{sec:agreement}{k'_i}
+  {Count in the second word}{Nonnegative integer}
+  {The multiplicity of category $i$ in the second word.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{L}
+  {Loss}{Scalar function}
+  {A rational linear combination of moments with coefficients $\ell_j/E$.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{\ell_j}
+  {Loss numerator}{Integer}
+  {The coefficient of moment $j$ before division by the common denominator.}
+  {}{sec:agreement}
+\ReaderAlias{sec:agreement}{\ell_j}{\ell_M}
+\ReaderSymbol{sec:agreement}{\ell}
+  {Loss numerators}{Integer vector}
+  {All numerator coefficients from order zero through $M$.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{E}
+  {Loss denominator}{Positive integer}
+  {The common denominator of the coefficients in the loss.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{s}
+  {Independent total}{Variable}
+  {A stand-in for the total weight held fixed when taking partial derivatives of $T$.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{T}
+  {Homogeneous numerator}{Polynomial}
+  {Combines scaled moments with powers of the independent total so each term has degree $2M$.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{g_i}
+  {Fixed-total derivative}{Integer}
+  {Differentiate $T$ with respect to weight $b_i$ while holding $s$ fixed, then set $s=B$.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{h}
+  {Coefficient size}{Integer}
+  {The ceiling of the binary logarithm of two plus the common denominator and the sum of the absolute numerators.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:agreement}{t}
+  {Polynomial argument}{Indeterminate}
+  {Variable of the polynomial being evaluated or recovered.}
+  {}{sec:agreement}
+% sec:series
+\ReaderUse{sec:series}{paper-start}{B}
+\ReaderUse{sec:series}{paper-start}{M}
+\ReaderUse{sec:series}{paper-start}{b_i}
+\ReaderUse{sec:series}{sec:agreement}{i}
+\ReaderUse{sec:series}{paper-start}{j}
+\ReaderUse{sec:series}{sec:agreement}{b}
+\ReaderUse{sec:series}{sec:agreement}{A_j}
+\ReaderUse{sec:series}{sec:agreement}{L}
+\ReaderUse{sec:series}{sec:agreement}{\ell_j}
+\ReaderUse{sec:series}{sec:agreement}{E}
+\ReaderUse{sec:series}{sec:agreement}{s}
+\ReaderUse{sec:series}{sec:agreement}{T}
+\ReaderUse{sec:series}{sec:agreement}{g_i}
+\ReaderUse{sec:series}{sec:agreement}{t}
+\ReaderSymbol{sec:series}{z}
+  {Series variable}{Indeterminate}
+  {The exponent of this formal variable records degree.}
+  {}{sec:series}
+\ReaderSymbol{sec:series}{k}
+  {Summation index}{Integer}
+  {Runs over orders or terms in the displayed sum.}
+  {}{sec:series}
+\ReaderSymbol{sec:series}{x_i}
+  {Squared weight}{Positive integer}
+  {The square of $b_i$, used as a point for polynomial evaluation.}
+  {}{sec:series}
+\ReaderSymbol{sec:series}{U}
+  {Single-vector series}{Formal power series}
+  {The coefficient of degree $j$ is the reciprocal of the square of $j!$.}
+  {}{sec:series}
+\ReaderSymbol{sec:series}{F}
+  {Product series}{Formal power series}
+  {The product of the single-vector series at the scaled arguments $b_i^2 z$.}
+  {}{sec:series}
+\ReaderSymbol{sec:series}{S_k}
+  {Power sum}{Integer}
+  {Sum of the squared weights raised to the indicated order.}
+  {}{sec:series}
+\ReaderAlias{sec:series}{S_k}{S_j,S_2}
+\ReaderSymbol{sec:series}{c_k}
+  {Logarithmic coefficient}{Rational number}
+  {Coefficient at the indicated degree in the formal logarithm of $U$.}
+  {}{sec:series}
+\ReaderAlias{sec:series}{c_k}{c_j}
+\ReaderSymbol{sec:series}{Q}
+  {Product polynomial}{Polynomial}
+  {The product of the factors $1-b_i^2 z$. Its reversal has roots equal to the squared weights.}
+  {}{sec:series}
+\ReaderSymbol{sec:series}{f_j}
+  {Product coefficient}{Rational number}
+  {The coefficient of the indicated degree in $F$.}
+  {}{sec:series}
+\ReaderAlias{sec:series}{f_j}{f_1,f_2,f_{j-k}}
+\ReaderSymbol{sec:series}{a_j}
+  {Loss weight}{Integer}
+  {The coefficient multiplying $f_j$ in the fixed-total expression for $T$.}
+  {}{sec:series}
+\ReaderAlias{sec:series}{a_j}{a_1,a_2,a_3}
+\ReaderSymbol{sec:series}{d_k}
+  {Series sensitivity}{Rational number}
+  {Derivative of $T$ with respect to the degree $k$ coefficient of the logarithm of $F$.}
+  {}{sec:series}
+\ReaderSymbol{sec:series}{R}
+  {Evaluation polynomial}{Polynomial}
+  {Evaluating this polynomial at the squared weights and multiplying by twice the weights gives the fixed-total derivatives.}
+  {}{sec:series}
+\ReaderSymbol{sec:series}{h}
+  {Summation index}{Integer}
+  {Runs over categories in the normalization correction.}
+  {}{sec:series}
+\ReaderSymbol{sec:series}{b_h}
+  {Weight in the correction}{Positive integer}
+  {The category weight at summation index $h$.}
+  {}{sec:series}
+\ReaderSymbol{sec:series}{g_h}
+  {Derivative in the correction}{Integer}
+  {The fixed-total derivative for the category indexed by $h$.}
+  {}{sec:series}
+% sec:arithmetic
+\ReaderUse{sec:arithmetic}{paper-start}{n}
+\ReaderUse{sec:arithmetic}{paper-start}{B}
+\ReaderUse{sec:arithmetic}{paper-start}{M}
+\ReaderUse{sec:arithmetic}{paper-start}{b_i}
+\ReaderUse{sec:arithmetic}{sec:agreement}{i}
+\ReaderUse{sec:arithmetic}{paper-start}{j}
+\ReaderUse{sec:arithmetic}{paper-start}{\soft}
+\ReaderUse{sec:arithmetic}{sec:agreement}{b}
+\ReaderUse{sec:arithmetic}{sec:agreement}{H}
+\ReaderUse{sec:arithmetic}{sec:agreement}{A_j}
+\ReaderUse{sec:arithmetic}{sec:agreement}{\ell_j}
+\ReaderUse{sec:arithmetic}{sec:agreement}{T}
+\ReaderUse{sec:arithmetic}{sec:agreement}{g_i}
+\ReaderUse{sec:arithmetic}{sec:agreement}{h}
+\ReaderUse{sec:arithmetic}{sec:series}{z}
+\ReaderUse{sec:arithmetic}{sec:series}{k}
+\ReaderUse{sec:arithmetic}{sec:series}{R}
+\ReaderSymbol{sec:arithmetic}{D}
+  {Weighted coefficient size}{Nonnegative integer}
+  {Sum of the absolute loss numerators multiplied by their orders.}
+  {}{sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{P}
+  {Arithmetic modulus}{Prime power}
+  {The chosen power of $p$ large enough to permit unique integer lifts.}
+  {}{sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{p}
+  {Arithmetic prime}{Prime number}
+  {A prime larger than the highest required series order and at most twice that order.}
+  {}{sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{a}
+  {Precision exponent}{Positive integer}
+  {Exponent of the prime in the modulus.}
+  {}{sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{r}
+  {Polynomial length bound}{Positive integer}
+  {Upper bound on the number of coefficient slots in each factor.}
+  {}{sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{u}
+  {Bit bound}{Positive integer}
+  {Maximum bit length of the integers being divided.}
+  {}{sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{v}
+  {Normalized divisor}{Binary fraction}
+  {The divisor shifted into the interval from one half inclusive to one exclusive.}
+  {}{sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{y}
+  {Reciprocal iterate}{Binary fraction}
+  {Current approximation to the reciprocal of the normalized divisor.}
+  {}{sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{O}
+  {Upper bound}{Asymptotic notation}
+  {Bounds growth up to a constant factor for sufficiently large inputs.}
+  {}{sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{\Omega}
+  {Lower bound}{Asymptotic notation}
+  {Here it bounds the bits needed to write all reduced fractions separately.}
+  {}{sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{Y}
+  {Series iterate}{Polynomial}
+  {Current approximation to an inverse or exponential in the doubling algorithm.}
+  {}{sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{V}
+  {Unit series}{Formal power series}
+  {A series with constant term one that is inverted or used to compute its logarithm.}
+  {}{sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{W}
+  {Exponent input}{Formal power series}
+  {The zero-constant-term series whose exponential is sought.}
+  {}{sec:arithmetic}
+\ReaderSymbol{sec:arithmetic}{d}
+  {Degree}{Integer}
+  {First possible degree of the correction in series doubling, or degree of the dividend in polynomial division.}
+  {}{sec:arithmetic}
+% sec:inverse
+\ReaderUse{sec:inverse}{paper-start}{n}
+\ReaderUse{sec:inverse}{paper-start}{B}
+\ReaderUse{sec:inverse}{paper-start}{b_i}
+\ReaderUse{sec:inverse}{sec:agreement}{i}
+\ReaderUse{sec:inverse}{paper-start}{j}
+\ReaderUse{sec:inverse}{sec:agreement}{A_j}
+\ReaderUse{sec:inverse}{sec:agreement}{t}
+\ReaderUse{sec:inverse}{sec:series}{z}
+\ReaderUse{sec:inverse}{sec:series}{k}
+\ReaderUse{sec:inverse}{sec:series}{U}
+\ReaderUse{sec:inverse}{sec:series}{F}
+\ReaderUse{sec:inverse}{sec:series}{S_k}
+\ReaderUse{sec:inverse}{sec:series}{c_k}
+\ReaderUse{sec:inverse}{sec:series}{Q}
+\ReaderUse{sec:inverse}{sec:arithmetic}{P}
+\ReaderUse{sec:inverse}{sec:arithmetic}{p}
+\ReaderUse{sec:inverse}{sec:arithmetic}{a}
+\ReaderUse{sec:inverse}{sec:arithmetic}{O}
+\ReaderSymbol{sec:inverse}{C_j}
+  {Scaled logarithmic multiplier}{Nonzero integer}
+  {The coefficient of the logarithm of $U$ multiplied by the square of the factorial of its order.}
+  {}{sec:inverse}
+\ReaderAlias{sec:inverse}{C_j}{C_k,C_2,C_4}
+\ReaderSymbol{sec:inverse}{H_j}
+  {Scaled logarithmic data}{Integer}
+  {Degree $j$ coefficient in the logarithm of $F$ multiplied by the square of $j!$. Its value is $C_j S_j$.}
+  {}{sec:inverse}
+\ReaderAlias{sec:inverse}{H_j}{H_2}
+\ReaderSymbol{sec:inverse}{\vartheta}
+  {Euler derivative}{Differential operator}
+  {Differentiate in the series variable and multiply by $z$.}
+  {}{sec:inverse}
+\ReaderSymbol{sec:inverse}{q}
+  {Logarithmic derivative series}{Formal power series}
+  {The Euler derivative of the logarithm of $U$.}
+  {}{sec:inverse}
+\ReaderSymbol{sec:inverse}{q_j}
+  {Logarithmic derivative coefficient}{Rational number}
+  {Coefficient of the indicated order in $q$. At degree $j$ it is $j c_j$.}
+  {}{sec:inverse}
+\ReaderAlias{sec:inverse}{q_j}{q_1,q_k,q_{j-k}}
+% local:reciprocal
+\ReaderSymbol{local:reciprocal}{e}
+  {Reciprocal residual}{Real number}
+  {The error $1-vy$ measures how close the product of the normalized divisor and the current iterate is to one.}
+  {}{local:reciprocal}
+% local:division
+\ReaderSymbol{local:division}{e}
+  {Divisor degree}{Nonnegative integer}
+  {The monic divisor has degree $e$ at most the dividend degree $d$.}
+  {}{local:division}
+% local:collections
+\ReaderSymbol{local:collections}{B}
+  {Second collection}{Category}
+  {In this example, the second category has weight two. Its probability in each draw is $2/6$.}
+  {}{local:collections}
+% Operations and coefficient extraction
+\ReaderSymbol{sec:agreement}{\mathbb Z}
+  {Integers}{Number system}
+  {All integers, including negative values and zero. The subscript $>0$ restricts this set to positive integers.}
+  {}{sec:outputs}
+\ReaderUse{sec:arithmetic}{sec:agreement}{\mathbb Z}
+\ReaderSymbol{sec:agreement}{\mathbb Z_{>0}}
+  {Positive integers}{Number system}
+  {The allowed values of the common denominator of the loss coefficients.}
+  {}{sec:outputs}
+\ReaderSymbol{sec:agreement}{e}
+  {Exponential base}{Real constant}
+  {Raising this base to an imaginary argument gives a complex number of modulus one.}
+  {}{sec:agreement}
+\ReaderSymbol{sec:series}{\partial_s}
+  {Partial derivative in the total}{Operator}
+  {Differentiate with respect to the independent total $s$ while holding all category weights fixed.}
+  {}{sec:backwards}
+\ReaderSymbol{sec:series}{\coef{k}}
+  {Coefficient extraction}{Operator}
+  {Select the coefficient of the indicated power of $z$ in the series that follows.}
+  {}{sec:series}
+\ReaderAlias{sec:series}{\coef{k}}{\coef{j},\coef{M-k}}
+\ReaderUse{sec:inverse}{sec:series}{\coef{k}}
+\ReaderSymbol{sec:inverse}{d/dz}
+  {Formal differentiation}{Operator}
+  {Differentiate the series term by term in $z$. Multiplication by $z$ then gives the Euler derivative.}
+  {}{lem:multiplier}

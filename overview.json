@@ -1,0 +1,18 @@
+{
+  "context": "How long is the sum of many vectors pointing in independent, uniformly random directions? For lengths proportional to positive integers, the paper computes a whole list of moments of the squared length exactly. It also runs the calculation backwards to recover the original lengths when their scale is known.",
+  "figure": {
+    "title": "Which two draws agree?",
+    "text": "Two independent batches agree if each category appears equally often in both, in any order. Change the weight of C and watch the exact agreement probability and the mean counts given agreement. The six weights below sum to the numerator of the probability in [the agreement identity](result:lem:agreement)."
+  },
+  "results": [
+    ["lem:agreement", "Each moment is a probability of matching counts."],
+    ["thm:prefix-adjoint", "Compute the first M moments and the gradient of one rational linear combination."],
+    ["thm:inverse", "Recover the polynomial of squared integer weights from n exact moments and the total weight."]
+  ],
+  "matters": [
+    "Suppose two systems each request two slots from three collections. Agreement on how many slots each collection receives is less restrictive than agreement on the order. With weights (1, 2, 3), the first collection expects 9/49 slots under the first rule and only 1/7 under the second.",
+    "Listing every possible count vector soon becomes expensive. [One series](result:thm:prefix-adjoint) gives the moments, and a single convolution followed by polynomial evaluation gives the count means for all collections."
+  ],
+  "guides": [{"pdf":"visual_proof/agreement.pdf","text":"Visual guide"}],
+  "related": [{"paper":"phasor-recurrences","relation":"How many consecutive moments must a recurrence use?"}]
+}

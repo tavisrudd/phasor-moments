@@ -1,0 +1,14 @@
+body { margin:0; color:var(--ink); background:var(--paper); }
+main { max-width:34em; margin:auto; padding:1em; }
+h1 { font-size:var(--fs); }
+label, .row { display:flex; gap:1em; align-items:center; }
+input { flex:1; min-width:0; accent-color:var(--rust); }
+#bars { margin:1em 0; border-block:1px solid var(--rule); padding:.5em 0; }
+.row { display:grid; grid-template-columns:2em 1fr 3em; line-height:1.55; font-variant-numeric:tabular-nums; }
+.row span { text-align:right; }
+.track { height:.64em; background:var(--rule); }
+.fill { height:100%; background:var(--blue); }
+.row:last-child .fill { background:var(--rust); }
+output { display:block; line-height:1.6; }
+a { color:var(--blue); }
+body.embed h1 { display:none; }

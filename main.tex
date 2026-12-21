@@ -17,6 +17,13 @@ pdfkeywords={random walks, power sums, formal series, multipoint evaluation}}
 \title{Fast Exact Moments and Gradients for Random Phasors}
 \author{Tavis Rudd}
 \date{December 2026}
+% Array rules for renderers without booktabs.
+\ifdefined\toprule\else
+\newcommand{\toprule}{\hline}
+\newcommand{\midrule}{\hline}
+\newcommand{\bottomrule}{\hline}
+\fi
+\input{reader-annotations}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -37,7 +44,7 @@ polynomial with roots $b_i^2$. Our recovery algorithm works even
 when the prime used for series arithmetic divides a logarithmic multiplier.
 \end{abstract}
 
-\section{Moments and agreement probabilities}
+\section{Moments and agreement probabilities}\label{sec:agreement}\ReaderFocus{lem:agreement}\ReaderPlate{1}
 
 How can we compute many moments of a random planar sum without
 enumerating the terms in each power? Averaging over directions
@@ -50,7 +57,7 @@ draws are independent. If the two systems request the same number
 of slots from every collection, how many slots should each
 collection expect in either batch?
 
-Write $AC$ for the count vector with one request each from $A$ and $C$.
+\ReaderScope{local:collections}{Three collections}Write $AC$ for the count vector with one request each from $A$ and $C$.
 Either system can produce that vector in two orders, each of probability
 $3/36$. The contribution to agreement is therefore $6^2/36^2$.
 The other terms follow the same rule.
@@ -68,7 +75,7 @@ The last row sums to $294$. Collection $A$ expects
 $(2+16+36)/294=9/49$ slots. The three means are $(9,32,57)/49$.
 Their sum is two. Squaring the three individual probabilities and
 renormalizing would give $A$ only $1/7$ of a slot. That operation
-requires agreement in each position.
+requires agreement in each position\ReaderScopeEnd.
 
 For $n$ categories and $j$ draws per batch the last row would have
 $\binom{n+j-1}{j}$ entries. We seek all the means without listing
@@ -89,7 +96,7 @@ independent draws with probabilities $b_i/B$. Then
 \end{equation}
 For $j\ge1$ one has
 $\E(K_i\mid K=K')=b_i(\partial A_j/\partial b_i)/(2A_j)$.
-\end{lemma}
+\end{lemma}\ReaderPlate{2}\ReaderInteractive{counts}
 \begin{proof}
 Expand the $j$th powers of the sum and its conjugate. A pair of
 words with counts $k,k'$ contributes the phase
@@ -108,7 +115,7 @@ A quadratic response separates them. Their second moments are
 $1665/9^4$ and $1521/9^4$, respectively.
 These values follow from $A_2=2(\sum b_i^2)^2-\sum b_i^4$.
 
-\subsection{Outputs and costs}
+\subsection{Outputs and costs}\label{sec:outputs}
 Throughout, $n,M\ge1$. We count bit operations on binary integers
 and write $\soft$ to suppress polylogarithmic factors in the stated
 size bound. A rational output may be a numerator and a positive
@@ -136,7 +143,7 @@ and series calculations and
 \]
 For the moments and the conditional means at size $M$ alone,
 one may take $E=\ell_M=1$ and all earlier coefficients zero.
-\end{theorem}
+\end{theorem}\ReaderPlate{4}\uses{lem:agreement,lem:lift,lem:cost}
 
 The gradient concerns one scalar loss. Its size is $n$ even when
 the Jacobian of the prefix has $nM$ nonconstant entries.
@@ -147,14 +154,14 @@ positive integer lengths.
 Given $n,B$ and $m_1,\ldots,m_n$ as reduced fractions or with
 denominators $B^{2j}$, one can recover
 $\prod_{i=1}^n(t-b_i^2)$ in $\soft(n^2\log(2nB))$ bit operations.
-\end{theorem}
+\end{theorem}\ReaderPlate{6}\uses{lem:multiplier,lem:cost}
 
 Thus the data determine the multiset with multiplicity. A common
 rescaling would be invisible without $B$. The output polynomial
 contains neither path labels nor phase observations. Recovery from
 noisy data raises a separate conditioning question.
 
-\subsection{Relation to earlier work}
+\subsection{Relation to earlier work}\label{sec:earlier}
 Verrill studies the weighted squared multinomial sums in
 \eqref{eq:words} and recurrences for them \cite[Section~3]{V}.
 For unit steps Borwein, Nuyens, Straub and Wan give the multinomial
@@ -172,7 +179,7 @@ Lecerf and Schost \cite[Sections~3--5]{BLS}. Our concern is how these
 operations fit together for the weighted moments, how much precision
 the derivative requires and which divisions remain valid in the inverse.
 
-\section{A single series for all lengths}
+\section{A single series for all lengths}\label{sec:series}\ReaderPlate{3}
 
 Put $x_i=b_i^2$ and work through degree $M$. Dividing
 \eqref{eq:words} by $(j!)^2$ makes each factor depend on a single
@@ -199,7 +206,7 @@ quotient in \eqref{eq:q}, take the logarithm of $U$, form the
 coefficient products in \eqref{eq:log}, exponentiate and multiply
 the result at order $j$ by $(j!)^2$.
 
-\subsection{Reading the product backwards}
+\subsection{Reading the product backwards}\label{sec:backwards}\ReaderPlate{4}
 Set $f_j=\coef{j}F$ and $a_j=\ell_j B^{2(M-j)}(j!)^2$.
 At fixed total, $T=\sum_j a_j f_j$. A change of the coefficient of
 $z^k$ in $\log F$ changes $F$ to first order by that change times
@@ -234,7 +241,7 @@ The dot product of this gradient with $b$ vanishes, as required by
 scale invariance. Substituting it for the fixed-total derivative in
 Lemma~\ref{lem:agreement} would give means summing to zero.
 
-\section{Exact arithmetic}
+\section{Exact arithmetic}\label{sec:arithmetic}\ReaderPlate{5}
 
 We give details of the arithmetic because a modulus that recovers
 every moment can still lose a derivative. Put $D=\sum_{j=1}^M j|\ell_j|$.
@@ -284,7 +291,7 @@ $\lceil\log_2(1+rP^2)\rceil$ bits. Every unreduced convolution
 coefficient is smaller than the block base. One integer multiplication
 \cite[Theorem~1.1]{HvH}, unpacking and fast integer remainders give
 the product bound. For clarity, division of positive integers of
-at most $u$ bits also takes $\soft(u)$ bit operations. Normalize the
+at most $u$ bits also takes $\soft(u)$ bit operations. \ReaderScope{local:reciprocal}{Reciprocal iteration}Normalize the
 divisor to $v\in[1/2,1)$ by a binary shift and iterate
 $y\gets y(2-vy)$ from $y=1$. The exact residual $1-vy$ squares at
 each step. With rounding down to $2u+8$ fractional bits the new
@@ -294,7 +301,7 @@ residual is at most $2e^2$, so $2e$ decreases at least as fast as
 repeated squaring from $1/2$. Below this threshold it stays below.
 Thus $O(\log(2u))$ steps suffice for $e<2^{-u-4}$.
 Scaling back and multiplying by the dividend gives a
-quotient within one of the true integer quotient after flooring.
+quotient within one of the true integer quotient after flooring\ReaderScopeEnd.
 One comparison and correction suffice.
 
 Series inversion at constant term one uses
@@ -309,6 +316,7 @@ $1,\ldots,M$ can be obtained by inverting $M!$ once and scanning
 backwards. For instance, invert first modulo $p$ by powering and
 then double the $p$-adic precision by the same inversion formula.
 
+\ReaderScope{local:division}{Polynomial division}%
 Each level of a balanced product tree has total degree $n$.
 Remainders modulo monic polynomials use reversal and series
 inversion at constant term one. Indeed, reversing a dividend of
@@ -317,7 +325,7 @@ division identity modulo $z^{d-e+1}$ into multiplication of the
 reversed divisor by the quotient reversed to length $d-e+1$.
 After the initial reduction of $R$, the sum of the dividend lengths
 at any level is $O(n)$. Together with the series of length $M+1$
-these bounds give the asserted bit cost.
+these bounds give the asserted bit cost\ReaderScopeEnd.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:prefix-adjoint}]
@@ -339,7 +347,7 @@ estimates gives $\soft(n+M)$ ring operations. This count concerns
 the algebraic part after the modulus and scalar residues are supplied.
 \end{proof}
 
-\subsection{How large can the output be?}
+\subsection{How large can the output be?}\label{sec:output-size}
 Take $b=(1,B-1)$ for a prime $B>2M$. Modulo $B$ we obtain
 \[
  A_j\equiv\sum_{k=0}^j\binom jk^2=\binom{2j}{j}\ne0
@@ -351,7 +359,7 @@ separately takes $\Omega(M^2\log B)$ bits even for two paths.
 This lower bound concerns the explicit prefix. It does not apply
 to a single requested coefficient or a compressed representation.
 
-\section{Recovering the squared lengths}
+\section{Recovering the squared lengths}\label{sec:inverse}\ReaderPlate{6}
 
 Equation \eqref{eq:log} would recover $S_k$ if division by $c_k$
 were available. We first prove that the divisor is nonzero in
@@ -413,7 +421,7 @@ $O(n\log(2nB))$ bits. Lemma~\ref{lem:cost}, fast integer division
 and the $O(n)$ input conversions give the stated bound.
 \end{proof}
 
-\subsection{A five-path round trip}
+\subsection{A five-path round trip}\label{sec:example}
 Consider three unit paths and paths of lengths three and ten.
 With $B=16$ the first two scaled moments are $112$ and $15004$.
 The remaining inputs can be specified exactly by
