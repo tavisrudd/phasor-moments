@@ -4,7 +4,7 @@ SHELL := /bin/bash
 .PHONY: check update typeset
 
 check update:
-	nix develop '.#manuscript-pdf' --command $(MAKE) typeset ACTION=$@
+	nix develop 'path:./toolchain#manuscript-pdf' --command $(MAKE) typeset ACTION=$@
 
 typeset:
 	@set -eu; tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
